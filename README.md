@@ -18,6 +18,8 @@ atnaujinama kasdien, ir importuoja išmaniojo skaitiklio valandinius iš tinklo 
 į tinklą patiektos energijos duomenis. Prisijungiama vieną kartą per Smart-ID, Mobile-ID
 arba banką; slaptažodis nesaugomas, el. pašto kodų nereikia.
 
+<p align="center"><img src="https://raw.githubusercontent.com/jut-a/ha-ignitis-energysmart/main/docs/how-it-works.svg" alt="The smart meter's data goes to ESO, then to Ignitis EnergySmart, and the integration brings it into Home Assistant every day. Past months can be added by pasting ESO's month-end table." width="840"></p>
+
 > **Unofficial.** Not affiliated with or endorsed by AB „Ignitis grupė", UAB „Ignitis"
 > or AB „Energijos skirstymo operatorius" (ESO). It uses the same Ignitis EnergySmart
 > service as the EnergySmart mobile app, which can change without notice.
@@ -90,6 +92,14 @@ If Ignitis stops accepting the saved sign-in (for example after a long outage), 
 integration shows *Re-authentication required*. Repeat steps 2–5 from the integration's
 page; the entities and statistics are kept.
 
+## Options
+
+**Settings → Devices & services → Ignitis EnergySmart → Configure** has two pages: the
+[reset cycle](#reset-cycle) and the
+[stored-energy history import](#importing-stored-energy-history).
+
+<p align="center"><img src="https://raw.githubusercontent.com/jut-a/ha-ignitis-energysmart/main/docs/configure.svg" alt="The Configure menu, the Reset cycle form (reset date, length in years) and the Import stored-energy history form (table). Invented figures." width="840"></p>
+
 ## Reset cycle
 
 Stored energy does not last forever. Under the
@@ -98,6 +108,8 @@ Energy Law, art. 20¹) it is kept for **two years, from 1 April to 31 March**, t
 for everyone regardless of when the solar plant was connected. What is left at the end is
 not carried over; the supplier pays compensation for it. The current period started on
 1 April 2026, so the next reset is **1 April 2028**.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jut-a/ha-ignitis-energysmart/main/docs/stored-energy-period.svg" alt="Stored energy over two years: it fills in summer, is used in winter, and starts again from zero on 1 April. Invented figures." width="840"></p>
 
 This is preset. If the rules change, or yours differ, set it under **Settings → Devices &
 services → Ignitis EnergySmart → Configure → Reset cycle**: pick the first day of any
@@ -117,6 +129,8 @@ The service only reports today's balance. ESO's portal keeps the month-end balan
 3. **Settings → Devices & services → Ignitis EnergySmart → Configure → Import
    stored-energy history**, paste, submit.
 
+<p align="center"><img src="https://raw.githubusercontent.com/jut-a/ha-ignitis-energysmart/main/docs/history-rebuild.svg" alt="ESO's month-end balances as dots, with the rebuilt hourly curve running through them until the sensor's own live values take over. Invented figures." width="840"></p>
+
 Between two month-ends the balance follows the hourly export and import. Each month's
 kept share is measured from its two month-ends, so the curve meets ESO's figure at every
 month-end. In the first month of a new period (see [Reset cycle](#reset-cycle)) it starts
@@ -131,6 +145,110 @@ out:
   of a new period too, when its hourly data shows it cannot have ended empty);
 - the days after the last month-end, unless that month-end is last month's (or the one
   before, in a month's first days). They are built with the last measured share.
+
+## Sample dashboard
+
+<p align="center"><img src="https://raw.githubusercontent.com/jut-a/ha-ignitis-energysmart/main/docs/dashboard.svg" alt="Sample dashboard: tiles for stored energy, change this month, days left, run-out and reset dates, a stored-energy chart, and import/export charts per day and per month. Invented figures." width="840"></p>
+
+A dashboard view with built-in cards only. In a dashboard's edit mode add a view, choose
+**Edit in YAML** from its ⋮ menu and paste the code below. Then replace:
+
+- `energysmart_home` with your own entity prefix (it follows the object's name; see the
+  integration's device page);
+- `123456` with your object number, as shown in *Developer tools → Statistics* (search for
+  `grid_import`).
+
+<details>
+<summary>Dashboard YAML</summary>
+
+```yaml
+type: sections
+title: Stored energy
+path: stored-energy
+icon: mdi:transmission-tower-import
+max_columns: 2
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Energy stored in the grid
+        icon: mdi:transmission-tower
+      - type: tile
+        entity: sensor.energysmart_home_stored_energy
+        name: Stored energy
+        grid_options:
+          columns: full
+      - type: tile
+        entity: sensor.energysmart_home_stored_energy_change_this_month
+        name: Change this month
+      - type: tile
+        entity: sensor.energysmart_home_stored_energy_days_left
+        name: Days left
+      - type: tile
+        entity: sensor.energysmart_home_stored_energy_runs_out
+        name: Runs out
+      - type: tile
+        entity: sensor.energysmart_home_stored_energy_resets
+        name: Resets
+      - type: statistics-graph
+        title: Stored energy, 12 months
+        chart_type: line
+        period: day
+        days_to_show: 365
+        stat_types:
+          - mean
+        hide_legend: true
+        entities:
+          - entity: sensor.energysmart_home_stored_energy
+            name: Stored energy
+        grid_options:
+          columns: full
+          rows: 5
+  - type: grid
+    cards:
+      - type: heading
+        heading: Grid import and export
+        icon: mdi:swap-vertical
+      - type: statistics-graph
+        title: Per day, 30 days
+        chart_type: bar
+        period: day
+        days_to_show: 30
+        stat_types:
+          - change
+        entities:
+          - entity: ignitis_energysmart:grid_import_123456
+            name: Grid import
+            color: "#488fc2"
+          - entity: ignitis_energysmart:grid_export_123456
+            name: Grid export
+            color: "#8353d1"
+        grid_options:
+          columns: full
+          rows: 4
+      - type: statistics-graph
+        title: Per month, 12 months
+        chart_type: bar
+        period: month
+        days_to_show: 365
+        stat_types:
+          - change
+        entities:
+          - entity: ignitis_energysmart:grid_import_123456
+            name: Grid import
+            color: "#488fc2"
+          - entity: ignitis_energysmart:grid_export_123456
+            name: Grid export
+            color: "#8353d1"
+        grid_options:
+          columns: full
+          rows: 4
+```
+
+</details>
+
+*Days left* and *Runs out* are *unknown* while the bank is filling. The newest one or two
+days of the import and export charts are empty until the service publishes them.
 
 ## How the stored-energy numbers fit together
 
@@ -186,6 +304,9 @@ statistics for Home Assistant): writing the provider's hourly data as external s
 whose running sum continues from the last stored hour, backfilling history in chunks, and
 exposing the storage-bank balance as a sensor. Its Ignitis provider also showed where the
 EnergySmart service reports hourly usage and the stored-energy balance. No code was copied.
+
+Icons in the dashboard picture: [Material Design Icons](https://pictogrammers.com/library/mdi/)
+(Apache 2.0).
 
 ## License
 

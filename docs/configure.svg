@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" width="960" height="462" role="img" aria-labelledby="t d">
+  <title id="t">The Configure pages</title>
+  <desc id="d">The Configure menu has two entries. Reset cycle asks for a reset date and the length of a period in years, 1 April 2026 and 2 by default. Import stored-energy history asks for the month-end table from mano.eso.lt. The table rows shown are invented.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; fill: #1f2933; font-size: 12.5px; }
+    .t { font-size: 17px; font-weight: 700; }
+    .h { font-size: 14px; font-weight: 700; }
+    .b { font-weight: 600; }
+    .s { fill: #52606d; }
+    .x { font-size: 11.5px; fill: #52606d; }
+    .l { fill: #0f766e; font-weight: 600; }
+    .w { fill: #ffffff; font-weight: 600; }
+    .box { fill: #ffffff; stroke: #c9d2dc; stroke-width: 1.5; }
+    .ic { fill: none; stroke: #0f766e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .g { stroke: #e6ebf0; stroke-width: 1; }
+    .ref { stroke: #52606d; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ln { fill: none; stroke: #0d9488; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .ar { fill: none; stroke: #0f766e; stroke-width: 2.5; }
+  </style>
+  <rect x="1" y="1" width="958" height="460" rx="16" fill="#f5f7f9" stroke="#dde3ea"/>
+  <rect class="box" x="16" y="16" width="214" height="168" rx="12"/>
+  <text x="32" y="46" class="h">Ignitis EnergySmart</text>
+  <text x="32" y="87">Reset cycle</text>
+  <path d="M208 77l6 6l-6 6" fill="none" stroke="#52606d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="135">Import stored-energy</text>
+  <text x="32" y="151">history</text>
+  <path d="M208 133l6 6l-6 6" fill="none" stroke="#52606d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="g" d="M32 116H214"/>
+  <text x="32" y="212" class="x">Settings → Devices &amp;</text>
+  <text x="32" y="229" class="x">services → Ignitis</text>
+  <text x="32" y="246" class="x">EnergySmart → Configure</text>
+  <rect class="box" x="250" y="16" width="338" height="430" rx="12"/>
+  <text x="268" y="46" class="h">Reset cycle</text>
+  <text x="268" y="70" class="x">When the energy stored in the grid starts again</text>
+  <text x="268" y="86.5" class="x">from zero. The Lithuanian rules are filled in: a</text>
+  <text x="268" y="103" class="x">period lasts two years, from 1 April to 31 March,</text>
+  <text x="268" y="119.5" class="x">and what is left at the end is not carried over (the</text>
+  <text x="268" y="136" class="x">supplier pays compensation for it). Change this only</text>
+  <text x="268" y="152.5" class="x">if the rules or your contract differ.</text>
+  <path d="M268 179.0a6 6 0 0 1 6 -6h290a6 6 0 0 1 6 6v42h-302z" fill="#eef2f5"/><path d="M268 221.0h302" stroke="#7b8794" stroke-width="1"/>
+  <text x="280" y="191" class="x">Reset date</text>
+  <text x="280" y="210">April 1, 2026</text>
+  <path d="M538 190.0h18v17h-18zM538 195.0h18M542 186.0v5M552 186.0v5" fill="none" stroke="#52606d" stroke-width="1.6"/>
+  <text x="280" y="239" class="x">First day of any period, past or coming; the</text>
+  <text x="280" y="255.5" class="x">other resets are counted from it.</text>
+  <path d="M268 280.0a6 6 0 0 1 6 -6h290a6 6 0 0 1 6 6v42h-302z" fill="#eef2f5"/><path d="M268 322.0h302" stroke="#7b8794" stroke-width="1"/>
+  <text x="280" y="292" class="x">Length in years</text>
+  <text x="280" y="311">2</text>
+  <text x="280" y="340" class="x">How many years one period lasts.</text>
+  <rect x="492" y="402" width="78" height="32" rx="16" fill="#0f766e"/>
+  <text x="531" y="423" class="w" text-anchor="middle">Submit</text>
+  <rect class="box" x="606" y="16" width="338" height="430" rx="12"/>
+  <text x="624" y="46" class="h">Import stored-energy history</text>
+  <text x="624" y="70" class="x">Paste the table from mano.eso.lt (Vartojimas → tick</text>
+  <text x="624" y="86.5" class="x">Sukauptas energijos kiekis → Rodyti duomenų</text>
+  <text x="624" y="103" class="x">lentelę), e.g. 2025 m. gruodis 1234.56 kWh. Tables</text>
+  <text x="624" y="119.5" class="x">of several years can be pasted together. The hourly</text>
+  <text x="624" y="136" class="x">stored-energy curve is rebuilt from these</text>
+  <text x="624" y="152.5" class="x">month-end balances and the hourly data, and</text>
+  <text x="624" y="169" class="x">written only for the time before this sensor existed.</text>
+  <text x="624" y="185.5" class="x">The hourly history must already be imported.</text>
+  <rect x="624" y="202.0" width="302" height="188" rx="6" fill="#eef2f5"/>
+  <text x="636" y="220" class="x">Table</text>
+  <text x="636" y="241">2027 m. spalis 2191.82 kWh</text>
+  <text x="636" y="259">2027 m. rugsėjis 2444.07 kWh</text>
+  <text x="636" y="277">2027 m. rugpjūtis 2407.91 kWh</text>
+  <text x="636" y="295">2027 m. liepa 2090.06 kWh</text>
+  <text x="636" y="313">2027 m. birželis 1546.03 kWh</text>
+  <rect x="848" y="402" width="78" height="32" rx="16" fill="#0f766e"/>
+  <text x="887" y="423" class="w" text-anchor="middle">Submit</text>
+</svg>

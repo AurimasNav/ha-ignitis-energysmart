@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.1
+
+### Added
+- README: pictures of how it works, a reset period, the history import and the Configure pages,
+  and a sample dashboard. All figures in them are invented.
+
 ## 0.1.0
 
 ### Added

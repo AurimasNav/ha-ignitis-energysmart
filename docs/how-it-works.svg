@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">What the integration does</title>
+  <desc id="d">The smart meter's hourly data goes to ESO and on to Ignitis EnergySmart. The integration reads it from there every day and gives Home Assistant sensors, a run-out forecast and hourly statistics. The month-end table from mano.eso.lt can be pasted in once to add past history.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; fill: #1f2933; font-size: 12.5px; }
+    .t { font-size: 17px; font-weight: 700; }
+    .h { font-size: 14px; font-weight: 700; }
+    .b { font-weight: 600; }
+    .s { fill: #52606d; }
+    .x { font-size: 11.5px; fill: #52606d; }
+    .l { fill: #0f766e; font-weight: 600; }
+    .w { fill: #ffffff; font-weight: 600; }
+    .box { fill: #ffffff; stroke: #c9d2dc; stroke-width: 1.5; }
+    .ic { fill: none; stroke: #0f766e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .g { stroke: #e6ebf0; stroke-width: 1; }
+    .ref { stroke: #52606d; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ln { fill: none; stroke: #0d9488; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .ar { fill: none; stroke: #0f766e; stroke-width: 2.5; }
+  </style>
+  <rect x="1" y="1" width="958" height="398" rx="16" fill="#f5f7f9" stroke="#dde3ea"/>
+  <rect class="box" x="20" y="24" width="170" height="150" rx="12"/>
+  <rect class="ic" x="83" y="46" width="44" height="54" rx="6"/><path class="ic" d="M93 60h24M107 72l-7 11h12l-7 11"/>
+  <text x="105" y="132" class="t" text-anchor="middle">Smart meter</text>
+  <text x="105" y="152" class="s" text-anchor="middle">hourly import, export</text>
+  <rect class="box" x="270" y="24" width="170" height="150" rx="12"/>
+  <path class="ic" d="M338 102L355 42L372 102M331 60H379M337 74H373M343 86L372 102M367 86L338 102"/>
+  <text x="355" y="132" class="t" text-anchor="middle">ESO</text>
+  <text x="355" y="152" class="s" text-anchor="middle">grid operator</text>
+  <rect class="box" x="520" y="24" width="170" height="150" rx="12"/>
+  <g fill="#cfe9e5"><circle cx="586" cy="82" r="15"/><circle cx="607" cy="72" r="21"/><circle cx="627" cy="84" r="13"/><rect x="571" y="80" width="69" height="18" rx="9"/></g>
+  <text x="605" y="132" class="t" text-anchor="middle">EnergySmart</text>
+  <text x="605" y="152" class="s" text-anchor="middle">Ignitis service</text>
+  <rect class="box" x="770" y="24" width="170" height="150" rx="12"/>
+  <path class="ic" d="M827 76L855 52L883 76M834 70V100H876V70M849 100V86H861V100"/>
+  <text x="855" y="132" class="t" text-anchor="middle">Home Assistant</text>
+  <text x="855" y="152" class="s" text-anchor="middle">this integration</text>
+  <path class="ar" d="M194 92H264" marker-end="url(#a)"/>
+  <text x="227" y="78" class="l" text-anchor="middle">meter</text>
+  <text x="227" y="116" class="l" text-anchor="middle">data</text>
+  <path class="ar" d="M444 92H514" marker-end="url(#a)"/>
+  <text x="477" y="78" class="l" text-anchor="middle">about a</text>
+  <text x="477" y="116" class="l" text-anchor="middle">day later</text>
+  <path class="ar" d="M694 92H764" marker-end="url(#a)"/>
+  <text x="727" y="78" class="l" text-anchor="middle">every</text>
+  <text x="727" y="116" class="l" text-anchor="middle">day</text>
+  <rect class="box" x="20" y="226" width="420" height="150" rx="12"/>
+  <text x="40" y="256" class="h">Past months (optional)</text>
+  <text x="40" y="280" class="s">The service only knows today's balance.</text>
+  <text x="40" y="301" class="s">Paste the month-end table from mano.eso.lt once,</text>
+  <text x="40" y="322" class="s">and the integration rebuilds the hourly curve</text>
+  <text x="40" y="343" class="s">of the past from it.</text>
+  <rect class="box" x="520" y="226" width="420" height="150" rx="12"/>
+  <text x="540" y="256" class="h">What you get</text>
+  <circle cx="545" cy="276" r="4" fill="#0d9488"/>
+  <text x="558" y="280" class="s">Energy stored in the grid, updated every day</text>
+  <circle cx="545" cy="297" r="4" fill="#0d9488"/>
+  <text x="558" y="301" class="s">Days left and the date it runs out</text>
+  <circle cx="545" cy="318" r="4" fill="#0d9488"/>
+  <text x="558" y="322" class="s">The next reset date</text>
+  <circle cx="545" cy="339" r="4" fill="#0d9488"/>
+  <text x="558" y="343" class="s">Hourly grid import and export statistics</text>
+  <path class="ar" d="M855 178V220" marker-end="url(#a)"/>
+  <path class="ar" d="M444 301H514" marker-end="url(#a)"/>
+  <text x="477" y="286" class="l" text-anchor="middle">paste</text>
+</svg>

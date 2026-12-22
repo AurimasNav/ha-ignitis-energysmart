@@ -25,6 +25,9 @@ import/export. Intended public repo: https://github.com/jut-a/ha-ignitis-energys
   - `sensor.py`, `diagnostics.py`, `icons.json`, `translations/{en,lt}.json` (no strings.json).
   - `brand/icon.png` (256 px), `icon@2x.png` (512 px) — original battery + bolt glyph, no
     Ignitis or Home Assistant logos.
+- `docs/*.svg` — README pictures (absolute raw.githubusercontent.com URLs, so HACS shows them).
+  Every figure in them is invented; `configure.svg` repeats the texts of `translations/en.json`,
+  `dashboard.svg` shows the README's sample dashboard. Change them together.
 
 ## Service facts
 
