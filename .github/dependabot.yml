@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Action versions in .github/workflows (hacs/action@main and
+  # home-assistant/actions/hassfest@master follow branches on purpose).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Test requirements (aiohttp, cryptography, pytest): a red CI on a
+  # bump PR means a library change breaks the tests.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    open-pull-requests-limit: 2

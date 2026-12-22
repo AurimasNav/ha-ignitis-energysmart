@@ -1,0 +1,6 @@
+# The tests load the Home-Assistant-free modules directly; these are what they import.
+# Home Assistant ships both, so the integration itself has no requirements.
+aiohttp
+cryptography
+pytest
+pytest-asyncio

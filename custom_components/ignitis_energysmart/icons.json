@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "sensor": {
+      "stored_energy": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "stored_energy_month_start": {
+        "default": "mdi:calendar-start"
+      },
+      "stored_energy_month_change": {
+        "default": "mdi:swap-vertical"
+      },
+      "data_through": {
+        "default": "mdi:calendar-check"
+      },
+      "stored_energy_days_left": {
+        "default": "mdi:timer-sand"
+      },
+      "stored_energy_runs_out": {
+        "default": "mdi:calendar-alert"
+      },
+      "stored_energy_reset": {
+        "default": "mdi:calendar-refresh"
+      }
+    }
+  }
+}

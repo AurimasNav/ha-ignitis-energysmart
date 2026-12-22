@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Ignitis",
+        "description": "1. Open a private browser window, press F12 and open the **Console** tab.\n2. Go to {login_url} and sign in with Smart-ID, Mobile-ID or your bank.\n3. After signing in, the browser tries to open a link that starts with `energysmart://auth/login/callback?state=` and fails. Copy that link from the console error (*Failed to launch …*) and paste it below within a few minutes.",
+        "data": {
+          "callback": "Link after sign-in"
+        },
+        "data_description": {
+          "callback": "The whole energysmart://… link, or just the state value."
+        }
+      },
+      "object": {
+        "title": "Choose the object",
+        "data": {
+          "object_id": "Object"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Ignitis again",
+        "description": "Ignitis no longer accepts the saved sign-in.\n\n1. Open a private browser window, press F12 and open the **Console** tab.\n2. Go to {login_url} and sign in.\n3. Copy the `energysmart://auth/login/callback?state=…` link from the console error and paste it below.",
+        "data": {
+          "callback": "Link after sign-in"
+        }
+      }
+    },
+    "error": {
+      "invalid_link": "That doesn't look like the energysmart://auth/login/callback?state=… link.",
+      "link_refused": "Ignitis did not accept the link: it has expired or was already used. Sign in again and paste the new link.",
+      "cannot_connect": "Could not reach Ignitis. Try again later."
+    },
+    "abort": {
+      "already_configured": "This object is already set up.",
+      "no_objects": "This Ignitis account has no electricity objects.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "This sign-in belongs to an account without this object."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stored_energy": {
+        "name": "Stored energy"
+      },
+      "stored_energy_month_start": {
+        "name": "Stored energy at month start"
+      },
+      "stored_energy_month_change": {
+        "name": "Stored energy change this month"
+      },
+      "data_through": {
+        "name": "Data through"
+      },
+      "stored_energy_days_left": {
+        "name": "Stored energy days left"
+      },
+      "stored_energy_runs_out": {
+        "name": "Stored energy runs out"
+      },
+      "stored_energy_reset": {
+        "name": "Stored energy resets"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ignitis EnergySmart",
+        "menu_options": {
+          "reset_cycle": "Reset cycle",
+          "history": "Import stored-energy history"
+        }
+      },
+      "reset_cycle": {
+        "title": "Reset cycle",
+        "description": "When the energy stored in the grid starts again from zero. The Lithuanian rules are filled in: a period lasts two years, from 1 April to 31 March, and what is left at the end is not carried over (the supplier pays compensation for it). Change this only if the rules or your contract differ.",
+        "data": {
+          "reset_date": "Reset date",
+          "reset_years": "Length in years"
+        },
+        "data_description": {
+          "reset_date": "First day of any period, past or coming; the other resets are counted from it.",
+          "reset_years": "How many years one period lasts."
+        }
+      },
+      "history": {
+        "title": "Import stored-energy history",
+        "description": "Paste the table from mano.eso.lt (Vartojimas → tick *Sukauptas energijos kiekis* → *Rodyti duomenų lentelę*), e.g. `2025 m. gruodis 1234.56 kWh`. Tables of several years can be pasted together. The hourly stored-energy curve is rebuilt from these month-end balances and the hourly data, and written only for the time before this sensor existed. The hourly history must already be imported.",
+        "data": {
+          "table": "Table"
+        }
+      }
+    },
+    "error": {
+      "not_month_start": "Periods start on the first day of a month.",
+      "no_rows": "No months found (expected lines like `2025 m. gruodis 1234.56 kWh`).",
+      "no_flows": "The hourly data for these months is not imported yet. Wait for the history import to finish and try again.",
+      "not_ready": "The integration is not loaded yet."
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Prisijungimas prie Ignitis",
+        "description": "1. Atidarykite privatų naršyklės langą, paspauskite F12 ir atverkite **Console** kortelę.\n2. Eikite į {login_url} ir prisijunkite per Smart-ID, Mobile-ID arba banką.\n3. Po prisijungimo naršyklė bandys atidaryti nuorodą, prasidedančią `energysmart://auth/login/callback?state=`, ir nepavyks. Nukopijuokite tą nuorodą iš konsolės klaidos (*Failed to launch …*) ir per kelias minutes įklijuokite žemiau.",
+        "data": {
+          "callback": "Nuoroda po prisijungimo"
+        },
+        "data_description": {
+          "callback": "Visa energysmart://… nuoroda arba tik state reikšmė."
+        }
+      },
+      "object": {
+        "title": "Pasirinkite objektą",
+        "data": {
+          "object_id": "Objektas"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Prisijunkite prie Ignitis iš naujo",
+        "description": "Ignitis nebepriima išsaugoto prisijungimo.\n\n1. Atidarykite privatų naršyklės langą, paspauskite F12 ir atverkite **Console** kortelę.\n2. Eikite į {login_url} ir prisijunkite.\n3. Nukopijuokite `energysmart://auth/login/callback?state=…` nuorodą iš konsolės klaidos ir įklijuokite žemiau.",
+        "data": {
+          "callback": "Nuoroda po prisijungimo"
+        }
+      }
+    },
+    "error": {
+      "invalid_link": "Tai nepanašu į energysmart://auth/login/callback?state=… nuorodą.",
+      "link_refused": "Ignitis nepriėmė nuorodos: ji pasibaigė arba jau panaudota. Prisijunkite iš naujo ir įklijuokite naują nuorodą.",
+      "cannot_connect": "Nepavyko pasiekti Ignitis. Bandykite vėliau."
+    },
+    "abort": {
+      "already_configured": "Šis objektas jau pridėtas.",
+      "no_objects": "Šioje Ignitis paskyroje nėra elektros objektų.",
+      "reauth_successful": "Prisijungta iš naujo.",
+      "wrong_account": "Šis prisijungimas priklauso paskyrai, kurioje nėra šio objekto."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stored_energy": {
+        "name": "Sukaupta tinkle"
+      },
+      "stored_energy_month_start": {
+        "name": "Sukaupta mėnesio pradžioje"
+      },
+      "stored_energy_month_change": {
+        "name": "Sukaupto kiekio pokytis šį mėnesį"
+      },
+      "data_through": {
+        "name": "Duomenys iki"
+      },
+      "stored_energy_days_left": {
+        "name": "Sukauptos energijos užteks dienų"
+      },
+      "stored_energy_runs_out": {
+        "name": "Sukaupta energija baigsis"
+      },
+      "stored_energy_reset": {
+        "name": "Sukaupta energija anuliuojama"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ignitis EnergySmart",
+        "menu_options": {
+          "reset_cycle": "Kaupimo laikotarpis",
+          "history": "Importuoti sukauptos energijos istoriją"
+        }
+      },
+      "reset_cycle": {
+        "title": "Kaupimo laikotarpis",
+        "description": "Kada tinkle sukaupta energija vėl pradedama skaičiuoti nuo nulio. Įrašytos Lietuvoje galiojančios taisyklės: laikotarpis trunka dvejus metus, nuo balandžio 1 d. iki kovo 31 d., o likutis į kitą laikotarpį neperkeliamas (už jį tiekėjas moka kompensaciją). Keiskite tik jei taisyklės ar jūsų sutartis kitokios.",
+        "data": {
+          "reset_date": "Laikotarpio pradžia",
+          "reset_years": "Trukmė metais"
+        },
+        "data_description": {
+          "reset_date": "Bet kurio laikotarpio, buvusio ar būsimo, pirmoji diena; kiti skaičiuojami nuo jos.",
+          "reset_years": "Kiek metų trunka vienas laikotarpis."
+        }
+      },
+      "history": {
+        "title": "Sukauptos energijos istorija",
+        "description": "Įklijuokite lentelę iš mano.eso.lt (Vartojimas → pažymėkite *Sukauptas energijos kiekis* → *Rodyti duomenų lentelę*), pvz. `2025 m. gruodis 1234.56 kWh`. Galima įklijuoti kelių metų lenteles. Iš šių mėnesio pabaigos likučių ir valandinių duomenų atkuriama valandinė sukauptos energijos kreivė; rašoma tik laikotarpiui iki šio jutiklio sukūrimo. Valandiniai duomenys turi būti jau importuoti.",
+        "data": {
+          "table": "Lentelė"
+        }
+      }
+    },
+    "error": {
+      "not_month_start": "Laikotarpis prasideda pirmąją mėnesio dieną.",
+      "no_rows": "Lentelėje nerasta mėnesių (laukta pvz. `2025 m. gruodis 1234.56 kWh`).",
+      "no_flows": "Valandiniai duomenys šiems mėnesiams dar neimportuoti. Palaukite, kol baigsis istorijos importas, ir bandykite vėl.",
+      "not_ready": "Integracija dar neįkelta."
+    }
+  }
+}
