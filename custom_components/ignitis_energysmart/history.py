@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Any
+from itertools import pairwise
+from typing import Any, NamedTuple
 from zoneinfo import ZoneInfo
 
 from .const import TIMEZONE
@@ -53,6 +54,51 @@ def parse_hours(records: list[dict[str, Any]] | None) -> list[HourPoint]:
         )
     points.sort(key=lambda p: p.start.timestamp())
     return points
+
+
+class StoredHour(NamedTuple):
+    """One hour already in the statistics: start timestamp, kWh and running sum."""
+
+    start: float
+    value: float | None
+    total: float
+
+
+def gap_days(hours: list[StoredHour]) -> tuple[date, date] | None:
+    """The first and last local day with an hour missing between the stored ones."""
+    missing = [
+        stamp
+        for hour, following in pairwise(hours)
+        if following.start - hour.start > 3600
+        for stamp in (hour.start + 3600, following.start - 3600)
+    ]
+    if not missing:
+        return None
+    return (
+        datetime.fromtimestamp(min(missing), _TZ).date(),
+        datetime.fromtimestamp(max(missing), _TZ).date(),
+    )
+
+
+def fill_gaps(hours: list[StoredHour], values: dict[float, float]) -> list[StoredHour]:
+    """Put the missing hours found in ``values`` between the stored ones.
+
+    Returns the hours to write, from the first one added to the newest, or nothing when
+    none was added. The sums after an added hour move up by its energy; they are not
+    counted anew, so a sum the user has adjusted stays adjusted.
+    """
+    result: list[StoredHour] = []
+    added = 0.0
+    for hour, following in pairwise(hours):
+        stamp = hour.start + 3600
+        while stamp < following.start:
+            if stamp in values:
+                added += values[stamp]
+                result.append(StoredHour(stamp, values[stamp], hour.total + added))
+            stamp += 3600
+        if result:
+            result.append(following._replace(total=following.total + added))
+    return result
 
 
 def _kwh(value: Any) -> float:

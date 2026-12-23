@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+- Hourly import and export: a day the service publishes after later ones is filled in on a
+  later poll (up to 30 days back). Before, it stayed missing for good.
+
 ## 0.1.1
 
 ### Added

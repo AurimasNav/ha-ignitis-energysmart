@@ -60,3 +60,40 @@ def test_summary_dates() -> None:
     assert history.hourly_data_start(summary) == date(2023, 3, 1)
     assert history.last_complete_day({}) is None
     assert history.hourly_data_start({"data_range_by_interval": {}}) is None
+
+
+def _stored(*hours: int, total: float = 10.0) -> list:
+    """Stored hours of 0.5 kWh each, their sum running on from ``total``."""
+    return [
+        history.StoredHour(h * 3600.0, 0.5, total + 0.5 * n) for n, h in enumerate(hours, start=1)
+    ]
+
+
+def test_gap_days_are_local() -> None:
+    assert history.gap_days([]) is None
+    assert history.gap_days(_stored(5)) is None
+    assert history.gap_days(_stored(5, 6, 7)) is None
+    # 1970-01-01 22:00 UTC is 2 January in Vilnius.
+    assert history.gap_days(_stored(20, 21, 23)) == (date(1970, 1, 2), date(1970, 1, 2))
+    assert history.gap_days(_stored(0, 2, 60, 61)) == (date(1970, 1, 1), date(1970, 1, 3))
+
+
+def test_fill_gaps_moves_the_sums_after_an_added_hour() -> None:
+    hours = _stored(0, 1, 4, 5, 7)
+    filled = history.fill_gaps(hours, {2 * 3600.0: 1.0, 3 * 3600.0: 2.0, 6 * 3600.0: 4.0})
+    assert [h.start / 3600 for h in filled] == [2, 3, 4, 5, 6, 7]
+    assert [h.value for h in filled] == [1.0, 2.0, 0.5, 0.5, 4.0, 0.5]
+    assert [h.total for h in filled] == [12.0, 14.0, 14.5, 15.0, 19.0, 19.5]
+
+
+def test_fill_gaps_takes_what_there_is() -> None:
+    hours = _stored(0, 3)
+    assert history.fill_gaps(hours, {}) == []
+    assert history.fill_gaps(hours, {0.0: 9.0, 3 * 3600.0: 9.0}) == []
+    assert [h.start / 3600 for h in history.fill_gaps(hours, {2 * 3600.0: 1.0})] == [2, 3]
+
+
+def test_fill_gaps_keeps_an_adjusted_sum() -> None:
+    hours = [*_stored(0), *_stored(2, 3, total=-90.0)]  # 100 kWh taken off from hour 2 on
+    filled = history.fill_gaps(hours, {3600.0: 1.0})
+    assert [h.total for h in filled] == [11.5, -88.5, -88.0]

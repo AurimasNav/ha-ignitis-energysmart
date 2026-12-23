@@ -15,7 +15,8 @@ import/export. Intended public repo: https://github.com/jut-a/ha-ignitis-energys
     HA imports.
   - `coordinator.py` — token renewal (stores the rotated refresh token first) + the balance poll.
   - `statistics.py` — external statistics `ignitis_energysmart:grid_{import,export}_<object>`,
-    resumed from the last stored hour and its sum; complete days only.
+    resumed from the last stored hour and its sum; complete days only. Gaps in the last 30
+    stored days are asked for again and filled in one write (`fill_gaps` in `history.py`).
   - `bank.py` — ESO month-end table parser + hourly stored-energy rebuild. No HA imports.
   - `bank_history.py` — writes the rebuilt curve into the stored-energy sensor's statistics
     (`async_import_statistics`, mean/min/max, only hours before the entity's `created_at`).

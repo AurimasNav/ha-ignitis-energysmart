@@ -38,6 +38,8 @@ TOKEN_RENEW_MARGIN = timedelta(hours=1)
 # History import: hourly data in chunks of this many days, one second apart.
 HISTORY_CHUNK_DAYS = 7
 HISTORY_REQUEST_GAP = 1.0
+# Hours missing between stored ones are asked for again this far back from the newest one.
+HISTORY_RECHECK_DAYS = 30
 # Used when the service does not say where its hourly data starts.
 HISTORY_FALLBACK_START = date(2023, 1, 1)
 
